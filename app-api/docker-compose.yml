@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tagshop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tagshop
+      POSTGRES_PASSWORD: tagshop
+      POSTGRES_DB: tagshop
+    ports:
+      - "5432:5432"
+    volumes:
+      - tagshop_pg_data:/var/lib/postgresql/data
+
+volumes:
+  tagshop_pg_data:
